@@ -1,0 +1,277 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>About Agrobot - Our Mission</title>
+    
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://unpkg.com/lucide@latest"></script>
+
+    <style>
+        html { scroll-behavior: smooth; }
+
+        /* --- Custom Animations --- */
+        
+        /* 1. Fade Up Reveal */
+        .reveal {
+            opacity: 0;
+            transform: translateY(50px);
+            transition: all 1s cubic-bezier(0.5, 0, 0, 1);
+        }
+        
+        /* 2. Slide from Left */
+        .reveal-left {
+            opacity: 0;
+            transform: translateX(-50px);
+            transition: all 1s cubic-bezier(0.5, 0, 0, 1);
+        }
+
+        /* 3. Slide from Right */
+        .reveal-right {
+            opacity: 0;
+            transform: translateX(50px);
+            transition: all 1s cubic-bezier(0.5, 0, 0, 1);
+        }
+
+        /* Active State triggers the animation */
+        .reveal.active, .reveal-left.active, .reveal-right.active {
+            opacity: 1;
+            transform: translate(0, 0);
+        }
+    </style>
+</head>
+<body class="font-sans text-gray-800 bg-gray-50">
+
+    <nav id="navbar" class="fixed w-full z-50 transition-all duration-500 bg-transparent py-6">
+        <div class="container mx-auto px-6 flex justify-between items-center">
+            
+            <a href="main.html" class="flex items-center gap-2 group cursor-pointer">
+                <i data-lucide="sprout" id="logo-icon" class="w-8 h-8 text-white transition-colors duration-300"></i>
+                <span id="logo-text" class="text-2xl font-bold tracking-tight text-white transition-colors duration-300">
+                    Agro<span id="logo-suffix" class="text-emerald-300 transition-colors duration-300">bot</span>
+                </span>
+            </a>
+            
+            <div id="desktop-menu" class="hidden md:flex items-center gap-8 font-medium text-white/90 transition-colors duration-300">
+                <a href="main.html" class="hover:text-emerald-400 transition-colors">home</a>
+                <a href="#" class="text-emerald-400 font-bold cursor-default">About</a>
+                <a href="whyagrobot.html" class="hover:text-emerald-400 transition-colors">Why Agrobot</a>
+                <a href="bot.html" class="hover:text-emerald-400 transition-colors">Process</a>
+                <a href="team.html" class="hover:text-emerald-400 transition-colors">Team</a>
+                <a href="main.html#contact" class="px-5 py-2 bg-emerald-600 text-white rounded-full hover:bg-emerald-700 transition-colors shadow-lg hover:shadow-emerald-500/30 transform hover:scale-105 active:scale-95 duration-200">
+                    Contact Us
+                </a>
+            </div>
+
+            <button id="menu-btn" class="md:hidden text-white transition-colors duration-300">
+                <i data-lucide="menu" id="menu-icon" class="w-8 h-8"></i>
+            </button>
+        </div>
+
+        <div id="mobile-menu" class="hidden absolute top-full left-0 w-full bg-white shadow-xl py-4 flex flex-col gap-4 px-6 border-t border-gray-100">
+            <a href="#" class="text-emerald-600 font-bold mobile-link">About</a>
+            <a href="whyagrobot.html" class="text-gray-600 hover:text-emerald-600 mobile-link">Why Agrobot</a>
+            <a href="bot.html" class="text-gray-600 hover:text-emerald-600 mobile-link">Process</a>
+            <a href="team.html" class="text-gray-600 hover:text-emerald-600 mobile-link">Team</a>
+            <a href="main.html#contact" class="text-emerald-600 font-semibold mobile-link">Contact Us</a>
+        </div>
+    </nav>
+
+    <header class="pt-40 pb-20 bg-emerald-900 text-white text-center px-4 overflow-hidden relative">
+        <div class="absolute inset-0 bg-[url opacity-10 bg-cover bg-center"></div>
+        <div class="relative z-10">
+            <h2 class="text-emerald-400 font-bold uppercase tracking-widest text-sm mb-4 reveal">Who We Are</h2>
+            <h1 class="reveal delay-100 text-4xl md:text-6xl font-bold mb-6">About Agrobot</h1>
+            <p class="reveal delay-200 text-emerald-100 text-xl max-w-2xl mx-auto">
+                Innovating at the intersection of nature and technology.
+            </p>
+        </div>
+    </header>
+
+    <main class="overflow-hidden">
+
+        <section class="py-24 container mx-auto px-6">
+            <div class="flex flex-col md:flex-row items-center gap-16">
+                
+                <div id="mission-image" class="md:w-1/2 reveal-left relative">
+                    <div class="absolute -top-4 -left-4 w-24 h-24 bg-emerald-100 rounded-full z-0"></div>
+                    <img src="expo.jpg" 
+                         alt="Team working in field" 
+                         class="relative z-10 rounded-2xl shadow-2xl w-full h-auto object-cover">
+                </div>
+
+                <div id="mission-text" class="md:w-1/2 reveal-right">
+                    <h3 class="text-3xl font-bold text-gray-900 mb-6">Our Mission</h3>
+                    <p class="text-gray-600 text-lg leading-relaxed mb-6">
+                        Agrobot Technologies was founded with a singular vision: to make sustainable farming accessible and efficient through automation.
+                    </p>
+                    <p class="text-gray-600 text-lg leading-relaxed mb-8">
+                        We believe that the future of agriculture lies not in working harder, but in working smarter. By delegating repetitive and physically demanding tasks to intelligent machines, we empower farmers to focus on what truly matters—growing high-quality, healthy crops.
+                    </p>
+                    <div class="flex gap-4">
+                        <div class="text-center">
+                            <h4 class="text-4xl font-bold text-emerald-600">2025</h4>
+                            <p class="text-sm text-gray-500 uppercase tracking-wide">Founded</p>
+                        </div>
+                        <div class="w-px bg-gray-300"></div>
+                        <div class="text-center">
+                            <h4 class="text-4xl font-bold text-emerald-600">IoT</h4>
+                            <p class="text-sm text-gray-500 uppercase tracking-wide">Powered</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="py-24 bg-gray-50">
+            <div class="container mx-auto px-6">
+                <div class="text-center mb-16 reveal">
+                    <h2 class="text-3xl font-bold text-gray-900">The Tech Behind The Bot</h2>
+                    <p class="text-gray-600 mt-4 max-w-2xl mx-auto">Agrobot is built on robust, industry-standard hardware and cutting-edge software.</p>
+                </div>
+
+                <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-6">
+                    
+                    <div class="reveal delay-100 bg-white p-8 rounded-xl shadow-md border-b-4 border-emerald-500 hover:-translate-y-2 transition-transform duration-300">
+                        <div class="w-12 h-12 bg-emerald-100 rounded-lg flex items-center justify-center mb-6 text-emerald-600">
+                            <i data-lucide="cpu" class="w-6 h-6"></i>
+                        </div>
+                        <h3 class="text-xl font-bold mb-2">Microcontrollers</h3>
+                        <p class="text-gray-500 text-sm">Powered by ESP32 and Arduino for reliable, low-latency control logic.</p>
+                    </div>
+
+                    <div class="reveal delay-200 bg-white p-8 rounded-xl shadow-md border-b-4 border-blue-500 hover:-translate-y-2 transition-transform duration-300">
+                        <div class="w-12 h-12 bg-blue-100 rounded-lg flex items-center justify-center mb-6 text-blue-600">
+                            <i data-lucide="eye" class="w-6 h-6"></i>
+                        </div>
+                        <h3 class="text-xl font-bold mb-2">Computer Vision</h3>
+                        <p class="text-gray-500 text-sm">ESP32-CAM modules running trained ML models to distinguish weeds from crops.</p>
+                    </div>
+
+                    <div class="reveal delay-300 bg-white p-8 rounded-xl shadow-md border-b-4 border-orange-500 hover:-translate-y-2 transition-transform duration-300">
+                        <div class="w-12 h-12 bg-orange-100 rounded-lg flex items-center justify-center mb-6 text-orange-600">
+                            <i data-lucide="settings" class="w-6 h-6"></i>
+                        </div>
+                        <h3 class="text-xl font-bold mb-2">Precision Mechanics</h3>
+                        <p class="text-gray-500 text-sm">Custom stepper motor drivers for exact seed spacing and navigational accuracy.</p>
+                    </div>
+
+                    <div class="reveal delay-400 bg-white p-8 rounded-xl shadow-md border-b-4 border-purple-500 hover:-translate-y-2 transition-transform duration-300">
+                        <div class="w-12 h-12 bg-purple-100 rounded-lg flex items-center justify-center mb-6 text-purple-600">
+                            <i data-lucide="cloud" class="w-6 h-6"></i>
+                        </div>
+                        <h3 class="text-xl font-bold mb-2">Cloud Connectivity</h3>
+                        <p class="text-gray-500 text-sm">Real-time data synchronization with the Blynk IoT dashboard for remote management.</p>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+
+        <section class="py-20 container mx-auto px-6 text-center reveal">
+            <h2 class="text-3xl font-bold text-gray-900 mb-6">Join Us in the Field</h2>
+            <p class="text-gray-600 mb-8 max-w-xl mx-auto">
+                Whether you are a farmer, an investor, or an engineer, we'd love to hear from you.
+            </p>
+            <a href="main.html#contact" class="inline-flex items-center gap-2 px-8 py-3 bg-emerald-600 text-white font-bold rounded-full hover:bg-emerald-700 shadow-lg hover:shadow-emerald-500/30 transition-all transform hover:-translate-y-1">
+                Get in Touch
+                <i data-lucide="arrow-right" class="w-5 h-5"></i>
+            </a>
+        </section>
+
+    </main>
+
+    <footer id="contact" class="bg-gray-900 text-white border-t border-gray-800 py-12">
+        <div class="container mx-auto px-6 text-center">
+            <div class="flex justify-center items-center gap-2 mb-4">
+                <i data-lucide="sprout" class="w-6 h-6 text-emerald-500"></i>
+                <span class="text-xl font-bold">Agrobot</span>
+            </div>
+            <p class="text-gray-500 text-sm">
+                © 2025 Agrobot Technologies. All rights reserved.
+            </p>
+        </div>
+    </footer>
+
+    <script>
+        lucide.createIcons();
+
+        // --- NAVBAR LOGIC ---
+        const navbar = document.getElementById('navbar');
+        const logoText = document.getElementById('logo-text');
+        const logoSuffix = document.getElementById('logo-suffix');
+        const logoIcon = document.getElementById('logo-icon');
+        const desktopMenu = document.getElementById('desktop-menu');
+        const menuIcon = document.getElementById('menu-icon');
+        const menuBtn = document.getElementById('menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+
+        // Scroll Effect for Navbar
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 50) {
+                navbar.classList.add('bg-white/95', 'backdrop-blur-md', 'shadow-md', 'py-4');
+                navbar.classList.remove('bg-transparent', 'py-6');
+                logoText.classList.remove('text-white'); logoText.classList.add('text-gray-900');
+                logoSuffix.classList.remove('text-emerald-300'); logoSuffix.classList.add('text-emerald-600');
+                logoIcon.classList.remove('text-white'); logoIcon.classList.add('text-emerald-600');
+                desktopMenu.classList.remove('text-white/90'); desktopMenu.classList.add('text-gray-600');
+                menuBtn.classList.remove('text-white'); menuBtn.classList.add('text-gray-800');
+            } else {
+                navbar.classList.add('bg-transparent', 'py-6');
+                navbar.classList.remove('bg-white/95', 'backdrop-blur-md', 'shadow-md', 'py-4');
+                logoText.classList.add('text-white'); logoText.classList.remove('text-gray-900');
+                logoSuffix.classList.add('text-emerald-300'); logoSuffix.classList.remove('text-emerald-600');
+                logoIcon.classList.add('text-white'); logoIcon.classList.remove('text-emerald-600');
+                desktopMenu.classList.add('text-white/90'); desktopMenu.classList.remove('text-gray-600');
+                menuBtn.classList.add('text-white'); menuBtn.classList.remove('text-gray-800');
+            }
+        });
+
+        // Mobile Menu Toggle
+        let isMenuOpen = false;
+        menuBtn.addEventListener('click', () => {
+            isMenuOpen = !isMenuOpen;
+            if (isMenuOpen) {
+                mobileMenu.classList.remove('hidden');
+                menuIcon.setAttribute('data-lucide', 'x');
+            } else {
+                mobileMenu.classList.add('hidden');
+                menuIcon.setAttribute('data-lucide', 'menu');
+            }
+            lucide.createIcons();
+        });
+
+        // --- ANIMATION LOGIC ---
+        function reveal() {
+            var reveals = document.querySelectorAll(".reveal, .reveal-left, .reveal-right");
+
+            for (var i = 0; i < reveals.length; i++) {
+                var windowHeight = window.innerHeight;
+                var elementTop = reveals[i].getBoundingClientRect().top;
+                var elementVisible = 150; 
+
+                if (elementTop < windowHeight - elementVisible) {
+                    reveals[i].classList.add("active");
+                }
+            }
+        }
+
+        window.addEventListener("scroll", reveal);
+        
+        // Triggers initial reveal and forces the Mission section to animate immediately
+        window.addEventListener("load", () => {
+            reveal(); // Run standard check
+            
+            // FORCE TRIGGER: "Our Mission" section animates immediately after 300ms
+            setTimeout(() => {
+                const missionImg = document.getElementById('mission-image');
+                const missionTxt = document.getElementById('mission-text');
+                
+                if(missionImg) missionImg.classList.add('active');
+                if(missionTxt) missionTxt.classList.add('active');
+            }, 300);
+        });
+    </script>
+</body>
+</html>

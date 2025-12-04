@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Our Team - Agrobot</title>
+    
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://unpkg.com/lucide@latest"></script>
+
+    <style>
+        html { scroll-behavior: smooth; }
+        
+        /* --- Custom Animations (Matches Main Page) --- */
+        .reveal {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 1s cubic-bezier(0.5, 0, 0, 1);
+        }
+        
+        .reveal.active {
+            opacity: 1;
+            transform: translate(0, 0);
+        }
+
+        /* Bounce Animation for consistency */
+        @keyframes bounce-slow {
+            0%, 100% { transform: translateY(-25%); animation-timing-function: cubic-bezier(0.8, 0, 1, 1); }
+            50% { transform: translateY(0); animation-timing-function: cubic-bezier(0, 0, 0.2, 1); }
+        }
+    </style>
+</head>
+<body class="font-sans text-gray-800 bg-gray-50 flex flex-col min-h-screen">
+
+    <nav id="navbar" class="fixed w-full z-50 transition-all duration-1000 bg-transparent py-6">
+        <div class="container mx-auto px-6 flex justify-between items-center">
+            
+            <a href="main.html" class="flex items-center gap-2 group cursor-pointer">
+                <i data-lucide="sprout" id="logo-icon" class="w-8 h-8 text-white transition-colors duration-300"></i>
+                <span id="logo-text" class="text-2xl font-bold tracking-tight text-white transition-colors duration-300">
+                    Agro<span id="logo-suffix" class="text-emerald-300 transition-colors duration-300">bot</span>
+                </span>
+            </a>
+            
+            <div id="desktop-menu" class="hidden md:flex items-center gap-8 font-medium text-white/90 transition-colors duration-300">
+                <a href="main.html" class="hover:text-emerald-400 transition-colors">home</a>
+
+                <a href="about.html" class="hover:text-emerald-400 transition-colors">About</a>
+                
+                <a href="whyagrobot.html" class="hover:text-emerald-400 transition-colors">Why Agrobot</a>
+                
+                <a href="bot.html" class="hover:text-emerald-400 transition-colors">Process</a>
+
+                <a href="team.html" class="text-emerald-400 font-bold border-b-2 border-emerald-400 pb-1">Team</a>
+                
+                <a href="main.html#contact" class="px-5 py-2 bg-emerald-600 text-white rounded-full hover:bg-emerald-700 transition-colors shadow-lg hover:shadow-emerald-500/30 transform hover:scale-105 active:scale-95 duration-200">
+                    Contact Us
+                </a>
+            </div>
+
+            <button id="menu-btn" class="md:hidden text-white transition-colors duration-300">
+                <i data-lucide="menu" id="menu-icon" class="w-8 h-8"></i>
+            </button>
+        </div>
+
+        <div id="mobile-menu" class="hidden absolute top-full left-0 w-full bg-white shadow-xl py-4 flex flex-col gap-4 px-6 border-t border-gray-100">
+            <a href="about.html" class="text-gray-600 hover:text-emerald-600 mobile-link">About</a>
+            <a href="whyagrobot.html" class="text-gray-600 hover:text-emerald-600 mobile-link">Why Agrobot</a>
+            <a href="bot.html" class="text-gray-600 hover:text-emerald-600 mobile-link">Process</a>
+            <a href="team.html" class="text-emerald-600 font-bold mobile-link bg-emerald-50 p-2 rounded-lg">Team</a>
+            <a href="main.html#contact" class="text-emerald-600 font-semibold mobile-link">Contact Us</a>
+        </div>
+    </nav>
+
+    <header class="pt-40 pb-20 bg-gray-900 text-white text-center px-4 overflow-hidden relative">
+        <div class="absolute inset-0 opacity-20">
+            <div class="absolute -top-24 -left-24 w-96 h-96 bg-emerald-600 rounded-full blur-3xl mix-blend-multiply animate-pulse"></div>
+            <div class="absolute top-1/2 left-1/2 w-64 h-64 bg-emerald-400 rounded-full blur-3xl mix-blend-multiply opacity-50"></div>
+        </div>
+        
+        <div class="relative z-10">
+            <h2 class="text-emerald-400 font-bold uppercase tracking-widest text-sm mb-4 reveal">The Innovators</h2>
+            <h1 class="reveal delay-100 text-4xl md:text-6xl font-bold mb-6">Meet the Team</h1>
+            <p class="reveal delay-200 text-emerald-100 text-xl max-w-2xl mx-auto">
+                The brilliant minds bridging the gap between agriculture and technology.
+            </p>
+        </div>
+    </header>
+    
+    
+
+    <section class="py-24 bg-gray-50 flex-grow">
+        <div class="container mx-auto px-6">
+            
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
+
+                <div class="reveal delay-100 bg-white rounded-2xl shadow-lg p-8 hover:shadow-2xl hover:-translate-y-2 transition-all duration-300 group text-center border border-gray-100">
+                    <div class="w-32 h-32 mx-auto mb-6 relative rounded-full overflow-hidden border-4 border-emerald-100 group-hover:border-emerald-500 transition-colors duration-300 shadow-md">
+                        <img src="profile.png" alt="A D Karthik balaaji" class="w-full h-full object-cover">
+                    </div>
+                    <h3 class="text-xl font-bold text-gray-900 mb-1">A D Karthik balaaji</h3>
+                    <div class="inline-block px-3 py-1 bg-emerald-100 text-emerald-700 text-xs font-bold rounded-full mb-4">Lead Engineer</div>
+                    
+                    <div class="flex justify-center border-t border-gray-100 pt-4 mt-2">
+                        <a href="mailto:karthikbalaaji8@gmail.com" class="inline-flex items-center gap-2 text-gray-500 hover:text-emerald-600 transition-colors group/link">
+                            <i data-lucide="mail" class="w-4 h-4 group-hover/link:scale-110 transition-transform"></i>
+                            <span class="text-sm">karthikbalaaji8@gmail.com</span>
+                        </a>
+                    </div>
+                </div>
+
+                <div class="reveal delay-200 bg-white rounded-2xl shadow-lg p-8 hover:shadow-2xl hover:-translate-y-2 transition-all duration-300 group text-center border border-gray-100">
+                    <div class="w-32 h-32 mx-auto mb-6 relative rounded-full overflow-hidden border-4 border-emerald-100 group-hover:border-emerald-500 transition-colors duration-300 shadow-md">
+                        <img src="profile.png" alt="T N Ganeshkarthick" class="w-full h-full object-cover">
+                    </div>
+                    <h3 class="text-xl font-bold text-gray-900 mb-1">T N Ganeshkarthick</h3>
+                    <div class="inline-block px-3 py-1 bg-blue-100 text-blue-700 text-xs font-bold rounded-full mb-4">Software Dev</div>
+                    
+                    <div class="flex justify-center border-t border-gray-100 pt-4 mt-2">
+                        <a href="mailto:ganeshkarthicktn4321@gmail.com" class="inline-flex items-center gap-2 text-gray-500 hover:text-emerald-600 transition-colors group/link">
+                            <i data-lucide="mail" class="w-4 h-4 group-hover/link:scale-110 transition-transform"></i>
+                            <span class="text-sm">ganeshkarthicktn4321@gmail.com</span>
+                        </a>
+                    </div>
+                </div>
+
+                <div class="reveal delay-300 bg-white rounded-2xl shadow-lg p-8 hover:shadow-2xl hover:-translate-y-2 transition-all duration-300 group text-center border border-gray-100">
+                    <div class="w-32 h-32 mx-auto mb-6 relative rounded-full overflow-hidden border-4 border-emerald-100 group-hover:border-emerald-500 transition-colors duration-300 shadow-md">
+                        <img src="profile.png" alt="B Anirudh" class="w-full h-full object-cover">
+                    </div>
+                    <h3 class="text-xl font-bold text-gray-900 mb-1">B Anirudh</h3>
+                    <div class="inline-block px-3 py-1 bg-orange-100 text-orange-700 text-xs font-bold rounded-full mb-4">Hardware Specialist</div>
+                    
+                    <div class="flex justify-center border-t border-gray-100 pt-4 mt-2">
+                        <a href="mailto:anirudhbk2009@gmail.com" class="inline-flex items-center gap-2 text-gray-500 hover:text-emerald-600 transition-colors group/link">
+                            <i data-lucide="mail" class="w-4 h-4 group-hover/link:scale-110 transition-transform"></i>
+                            <span class="text-sm">anirudhbk2009@gmail.com</span>
+                        </a>
+                    </div>
+                </div>
+
+                <div class="reveal delay-400 bg-white rounded-2xl shadow-lg p-8 hover:shadow-2xl hover:-translate-y-2 transition-all duration-300 group text-center border border-gray-100">
+                    <div class="w-32 h-32 mx-auto mb-6 relative rounded-full overflow-hidden border-4 border-emerald-100 group-hover:border-emerald-500 transition-colors duration-300 shadow-md">
+                        <img src="profile.png" alt="B Dharshan" class="w-full h-full object-cover">
+                    </div>
+                    <h3 class="text-xl font-bold text-gray-900 mb-1">B Dharshan</h3>
+                    <div class="inline-block px-3 py-1 bg-purple-100 text-purple-700 text-xs font-bold rounded-full mb-4">Research & IoT</div>
+                    
+                    <div class="flex justify-center border-t border-gray-100 pt-4 mt-2">
+                        <a href="mailto:dharshanreddy052008@gmail.com" class="inline-flex items-center gap-2 text-gray-500 hover:text-emerald-600 transition-colors group/link">
+                            <i data-lucide="mail" class="w-4 h-4 group-hover/link:scale-110 transition-transform"></i>
+                            <span class="text-sm">dharshanreddy052008@gmail.com</span>
+                        </a>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <footer id="contact" class="bg-gray-900 text-gray-300 py-12">
+        <div class="container mx-auto px-6 text-center">
+            <div class="flex items-center justify-center gap-2 mb-4">
+                <i data-lucide="sprout" class="w-6 h-6 text-emerald-500"></i>
+                <span class="text-xl font-bold text-white">Agrobot</span>
+            </div>
+            <p class="text-gray-500 text-sm">
+                © 2025 Agrobot Technologies. All rights reserved.
+            </p>
+        </div>
+    </footer>
+
+    <script>
+        // Initialize Icons
+        lucide.createIcons();
+
+        // --- NAVBAR LOGIC (Identical to main.html) ---
+        const navbar = document.getElementById('navbar');
+        const logoText = document.getElementById('logo-text');
+        const logoSuffix = document.getElementById('logo-suffix');
+        const logoIcon = document.getElementById('logo-icon');
+        const desktopMenu = document.getElementById('desktop-menu');
+        const menuIcon = document.getElementById('menu-icon');
+        const menuBtn = document.getElementById('menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+        const mobileLinks = document.querySelectorAll('.mobile-link');
+
+        // Scroll Effect for Navbar
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 50) {
+                // Scrolled State
+                navbar.classList.add('bg-white/95', 'backdrop-blur-md', 'shadow-md', 'py-4');
+                navbar.classList.remove('bg-transparent', 'py-6');
+                
+                // Text Colors
+                logoText.classList.remove('text-white');
+                logoText.classList.add('text-gray-900');
+                
+                logoSuffix.classList.remove('text-emerald-300');
+                logoSuffix.classList.add('text-emerald-600');
+
+                logoIcon.classList.remove('text-white');
+                logoIcon.classList.add('text-emerald-600');
+
+                desktopMenu.classList.remove('text-white/90');
+                desktopMenu.classList.add('text-gray-600');
+
+                menuBtn.classList.remove('text-white');
+                menuBtn.classList.add('text-gray-800');
+            } else {
+                // Top State
+                navbar.classList.add('bg-transparent', 'py-6');
+                navbar.classList.remove('bg-white/95', 'backdrop-blur-md', 'shadow-md', 'py-4');
+                
+                // Text Colors
+                logoText.classList.add('text-white');
+                logoText.classList.remove('text-gray-900');
+                
+                logoSuffix.classList.add('text-emerald-300');
+                logoSuffix.classList.remove('text-emerald-600');
+
+                logoIcon.classList.add('text-white');
+                logoIcon.classList.remove('text-emerald-600');
+
+                desktopMenu.classList.add('text-white/90');
+                desktopMenu.classList.remove('text-gray-600');
+
+                menuBtn.classList.add('text-white');
+                menuBtn.classList.remove('text-gray-800');
+            }
+        });
+
+        // Mobile Menu Toggle
+        let isMenuOpen = false;
+        menuBtn.addEventListener('click', () => {
+            isMenuOpen = !isMenuOpen;
+            if (isMenuOpen) {
+                mobileMenu.classList.remove('hidden');
+                menuIcon.setAttribute('data-lucide', 'x');
+            } else {
+                mobileMenu.classList.add('hidden');
+                menuIcon.setAttribute('data-lucide', 'menu');
+            }
+            lucide.createIcons();
+        });
+        
+        // Close menu on link click
+        mobileLinks.forEach(link => {
+            link.addEventListener('click', () => {
+                isMenuOpen = false;
+                mobileMenu.classList.add('hidden');
+                menuIcon.setAttribute('data-lucide', 'menu');
+                lucide.createIcons();
+            });
+        });
+
+        // Scroll Reveal Logic
+        function reveal() {
+            var reveals = document.querySelectorAll(".reveal");
+            for (var i = 0; i < reveals.length; i++) {
+                var windowHeight = window.innerHeight;
+                var elementTop = reveals[i].getBoundingClientRect().top;
+                var elementVisible = 50;
+
+                if (elementTop < windowHeight - elementVisible) {
+                    reveals[i].classList.add("active");
+                }
+            }
+        }
+        window.addEventListener("scroll", reveal);
+        window.addEventListener("load", reveal);
+    </script>
+</body>
+</html>

@@ -1,0 +1,334 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Agrobot - Technical Process</title>
+    
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://unpkg.com/lucide@latest"></script>
+
+    <style>
+        html { scroll-behavior: smooth; }
+
+        /* --- Custom Animations --- */
+        .reveal {
+            opacity: 0;
+            transform: translateY(50px);
+            transition: all 1s cubic-bezier(0.5, 0, 0, 1);
+        }
+        .reveal-left {
+            opacity: 0;
+            transform: translateX(-50px);
+            transition: all 1s cubic-bezier(0.5, 0, 0, 1);
+        }
+        .reveal-right {
+            opacity: 0;
+            transform: translateX(50px);
+            transition: all 1s cubic-bezier(0.5, 0, 0, 1);
+        }
+        .reveal.active, .reveal-left.active, .reveal-right.active {
+            opacity: 1;
+            transform: translate(0, 0);
+        }
+    </style>
+</head>
+<body class="font-sans text-gray-800 bg-gray-50">
+
+    <nav id="navbar" class="fixed w-full z-50 transition-all duration-1000 bg-transparent py-6">
+        <div class="container mx-auto px-6 flex justify-between items-center">
+            
+            <a href="main.html" class="flex items-center gap-2 group cursor-pointer">
+                <i data-lucide="sprout" id="logo-icon" class="w-8 h-8 text-white transition-colors duration-300"></i>
+                <span id="logo-text" class="text-2xl font-bold tracking-tight text-white transition-colors duration-300">
+                    Agro<span id="logo-suffix" class="text-emerald-300 transition-colors duration-300">bot</span>
+                </span>
+            </a>
+            
+            <div id="desktop-menu" class="hidden md:flex items-center gap-8 font-medium text-white/90 transition-colors duration-300">
+                <a href="main.html" class="hover:text-emerald-400 transition-colors">home</a>
+                <a href="about.html" class="hover:text-emerald-400 transition-colors">About</a>
+                <a href="whyagrobot.html" class="hover:text-emerald-400 transition-colors">Why Agrobot</a>
+                <a href="bot.html" class="text-emerald-400 font-bold transition-colors">Process</a>
+                <a href="team.html" class="hover:text-emerald-400 transition-colors">Team</a>
+                <a href="main.html#contact" class="px-5 py-2 bg-emerald-600 text-white rounded-full hover:bg-emerald-700 transition-colors shadow-lg hover:shadow-emerald-500/30 transform hover:scale-105 active:scale-95 duration-200">
+                    Contact Us
+                </a>
+            </div>
+
+            <button id="menu-btn" class="md:hidden text-white transition-colors duration-300">
+                <i data-lucide="menu" id="menu-icon" class="w-8 h-8"></i>
+            </button>
+        </div>
+
+        <div id="mobile-menu" class="hidden absolute top-full left-0 w-full bg-white shadow-xl py-4 flex flex-col gap-4 px-6 border-t border-gray-100">
+            <a href="about.html" class="text-gray-600 hover:text-emerald-600 mobile-link">About</a>
+            <a href="whyagrobot.html" class="text-gray-600 hover:text-emerald-600 mobile-link">Why Agrobot</a>
+            <a href="bot.html" class="text-emerald-600 font-bold mobile-link">Process</a>
+            <a href="team.html" class="text-gray-600 hover:text-emerald-600 mobile-link">Team</a>
+            <a href="main.html#contact" class="text-emerald-600 font-semibold mobile-link">Contact Us</a>
+        </div>
+    </nav>
+
+    <header class="pt-40 pb-20 bg-emerald-900 text-white text-center px-4 overflow-hidden relative">
+        <div class="absolute inset-0 bg-[url('https://images.unsplash.com/photo-1625246333195-58197bd47d19?q=80&w=2070&auto=format&fit=crop')] opacity-10 bg-cover bg-center"></div>
+        <div class="relative z-10">
+            <h1 class="reveal text-4xl md:text-5xl font-bold mb-4">How Agrobot Works</h1>
+            <p class="reveal delay-200 text-emerald-100 text-lg max-w-2xl mx-auto">
+                A step-by-step breakdown of the autonomous agricultural cycle.
+            </p>
+        </div>
+    </header>
+
+    <main class="container mx-auto px-6 py-12 space-y-24 overflow-hidden">
+
+        <section class="flex flex-col md:flex-row items-center gap-12">
+            <div class="md:w-1/2 reveal-left">
+                <div class="w-full h-64 bg-gray-200 rounded-2xl overflow-hidden shadow-lg relative hover:shadow-2xl transition-shadow duration-300">
+                    <img src="weeding.jpg" class="w-full h-full object-cover transform hover:scale-110 transition-transform duration-500">
+                    <div class="absolute top-4 left-4 bg-emerald-600 text-white px-4 py-1 rounded-full text-sm font-bold shadow-md">Step 1</div>
+                </div>
+            </div>
+            <div class="md:w-1/2 reveal-right">
+                <div class="flex items-center gap-3 mb-4">
+                    <div class="p-3 bg-emerald-100 rounded-full text-emerald-600">
+                        <i data-lucide="scissors" class="w-6 h-6"></i>
+                    </div>
+                    <h2 class="text-3xl font-bold text-gray-900">Smart Weeding</h2>
+                </div>
+                <p class="text-gray-600 leading-relaxed mb-4">
+                    The process begins with vision. Agrobot utilizes an <strong>ESP-32 CAM</strong> module equipped with a trained machine learning model.
+                </p>
+                <ul class="space-y-2 text-gray-600">
+                    <li class="flex items-start gap-2">
+                        <i data-lucide="check-circle-2" class="w-5 h-5 text-emerald-500 mt-1 shrink-0"></i>
+                        <span>Scans the field row-by-row.</span>
+                    </li>
+                    <li class="flex items-start gap-2">
+                        <i data-lucide="check-circle-2" class="w-5 h-5 text-emerald-500 mt-1 shrink-0"></i>
+                        <span>Differentiates between crop leaves and weeds.</span>
+                    </li>
+                    <li class="flex items-start gap-2">
+                        <i data-lucide="check-circle-2" class="w-5 h-5 text-emerald-500 mt-1 shrink-0"></i>
+                        <span>Activates a high-speed cutter fan only when a weed is positively identified.</span>
+                    </li>
+                </ul>
+            </div>
+        </section>
+
+        <section class="flex flex-col md:flex-row-reverse items-center gap-12">
+            <div class="md:w-1/2 reveal-right">
+                <div class="w-full h-64 bg-gray-200 rounded-2xl overflow-hidden shadow-lg relative hover:shadow-2xl transition-shadow duration-300">
+                    <img src="seed.jpg" class="w-full h-full object-cover transform hover:scale-110 transition-transform duration-500">
+                    <div class="absolute top-4 left-4 bg-emerald-600 text-white px-4 py-1 rounded-full text-sm font-bold shadow-md">Step 2</div>
+                </div>
+            </div>
+            <div class="md:w-1/2 reveal-left">
+                <div class="flex items-center gap-3 mb-4">
+                    <div class="p-3 bg-emerald-100 rounded-full text-emerald-600">
+                        <i data-lucide="sprout" class="w-6 h-6"></i>
+                    </div>
+                    <h2 class="text-3xl font-bold text-gray-900">Seed Dispensing</h2>
+                </div>
+                <p class="text-gray-600 leading-relaxed mb-4">
+                    Precision planting is key to a good harvest. Agrobot employs a custom-designed hopper mechanism controlled by a stepper motor.
+                </p>
+                <p class="text-gray-600 leading-relaxed border-l-4 border-emerald-200 pl-4">
+                    The system ensures that seeds are dropped at mathematically calculated intervals (e.g., every 30cm), preventing overcrowding and ensuring every plant gets enough nutrients.
+                </p>
+            </div>
+        </section>
+
+        <section class="flex flex-col md:flex-row items-center gap-12">
+            <div class="md:w-1/2 reveal-left">
+                <div class="w-full h-64 bg-gray-200 rounded-2xl overflow-hidden shadow-lg relative hover:shadow-2xl transition-shadow duration-300">
+                    <img src="moist.jpg" class="w-full h-full object-cover transform hover:scale-110 transition-transform duration-500">
+                    <div class="absolute top-4 left-4 bg-emerald-600 text-white px-4 py-1 rounded-full text-sm font-bold shadow-md">Step 3</div>
+                </div>
+            </div>
+            <div class="md:w-1/2 reveal-right">
+                <div class="flex items-center gap-3 mb-4">
+                    <div class="p-3 bg-emerald-100 rounded-full text-emerald-600">
+                        <i data-lucide="thermometer" class="w-6 h-6"></i>
+                    </div>
+                    <h2 class="text-3xl font-bold text-gray-900">Moisture Control</h2>
+                </div>
+                <p class="text-gray-600 leading-relaxed mb-4">
+                    Over-watering is just as bad as under-watering. Agrobot inserts capacitive soil moisture sensors into the ground at regular checkpoints.
+                </p>
+                <div class="bg-emerald-50 p-4 rounded-lg border border-emerald-100">
+                    <h4 class="font-semibold text-emerald-800 mb-1">Logic Flow:</h4>
+                    <p class="text-sm text-emerald-700">
+                        If Moisture < 30% → <strong>Trigger Alert & Water</strong><br>
+                        If Moisture > 80% → <strong>Stop Watering</strong>
+                    </p>
+                </div>
+            </div>
+        </section>
+
+        <section class="flex flex-col md:flex-row-reverse items-center gap-12">
+            <div class="md:w-1/2 reveal-right">
+                <div class="w-full h-64 bg-gray-200 rounded-2xl overflow-hidden shadow-lg relative hover:shadow-2xl transition-shadow duration-300">
+                    <img src="water.jpeg" class="w-full h-full object-cover transform hover:scale-110 transition-transform duration-500">
+                    <div class="absolute top-4 left-4 bg-emerald-600 text-white px-4 py-1 rounded-full text-sm font-bold shadow-md">Step 4</div>
+                </div>
+            </div>
+            <div class="md:w-1/2 reveal-left">
+                <div class="flex items-center gap-3 mb-4">
+                    <div class="p-3 bg-emerald-100 rounded-full text-emerald-600">
+                        <i data-lucide="droplets" class="w-6 h-6"></i>
+                    </div>
+                    <h2 class="text-3xl font-bold text-gray-900">Water Dispensing</h2>
+                </div>
+                <p class="text-gray-600 leading-relaxed mb-4">
+                    Based on the data from the moisture sensors, the onboard water pump is activated. 
+                </p>
+                <p class="text-gray-600 leading-relaxed">
+                    The robot utilizes a localized drip-style system. Instead of spraying water everywhere (which evaporates quickly), it targets the root zone of the plant, reducing water usage by up to 40% compared to traditional sprinklers.
+                </p>
+            </div>
+        </section>
+
+        <section class="flex flex-col md:flex-row items-center gap-12">
+            <div class="md:w-1/2 reveal-left">
+                <div class="w-full h-64 bg-gray-200 rounded-2xl overflow-hidden shadow-lg relative hover:shadow-2xl transition-shadow duration-300">
+                    <img src="pest.jpg" class="w-full h-full object-cover transform hover:scale-110 transition-transform duration-500">
+                    <div class="absolute top-4 left-4 bg-emerald-600 text-white px-4 py-1 rounded-full text-sm font-bold shadow-md">Step 5</div>
+                </div>
+            </div>
+            <div class="md:w-1/2 reveal-right">
+                <div class="flex items-center gap-3 mb-4">
+                    <div class="p-3 bg-emerald-100 rounded-full text-emerald-600">
+                        <i data-lucide="flask-conical" class="w-6 h-6"></i>
+                    </div>
+                    <h2 class="text-3xl font-bold text-gray-900">Natural Pesticide</h2>
+                </div>
+                <p class="text-gray-600 leading-relaxed mb-4">
+                    Chemical safety is a priority. Agrobot carries a secondary tank filled with organic pesticide (Neem oil or similar natural mixtures).
+                </p>
+                <p class="text-gray-600 leading-relaxed">
+                    It can be programmed to spray prophylactically at set intervals or manually triggered via the IoT dashboard when the farmer notices signs of infestation.
+                </p>
+            </div>
+        </section>
+
+        <section class="reveal bg-gray-900 rounded-3xl p-8 md:p-12 text-white shadow-2xl transform hover:scale-[1.01] transition-transform duration-500">
+            <div class="flex flex-col md:flex-row items-center gap-10">
+                <div class="md:w-1/2">
+                    <div class="flex items-center gap-3 mb-6">
+                        <div class="p-3 bg-emerald-500/20 rounded-full text-emerald-400 animate-pulse">
+                            <i data-lucide="wifi" class="w-8 h-8"></i>
+                        </div>
+                        <h2 class="text-3xl font-bold">Blynk IoT Integration</h2>
+                    </div>
+                    <p class="text-gray-300 leading-relaxed mb-6">
+                        The brain of the operation connects to the cloud. Using the <strong>Blynk Platform</strong>, Agrobot offers a live dashboard accessible from any smartphone.
+                    </p>
+                    <div class="grid grid-cols-2 gap-4">
+                        <div class="bg-gray-800 p-4 rounded-xl border border-gray-700 hover:border-emerald-500 transition-colors">
+                            <h4 class="font-bold text-emerald-400 mb-1">Live Data</h4>
+                            <p class="text-sm text-gray-400">View soil moisture % and tank levels in real-time.</p>
+                        </div>
+                        <div class="bg-gray-800 p-4 rounded-xl border border-gray-700 hover:border-emerald-500 transition-colors">
+                            <h4 class="font-bold text-emerald-400 mb-1">Remote Control</h4>
+                            <p class="text-sm text-gray-400">Manually override pumps, motors, or stop the robot.</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="md:w-1/2 flex justify-center">
+                    <div class="w-64 h-96 border-4 border-gray-700 rounded-[2.5rem] bg-gray-800 flex flex-col items-center justify-center p-6 relative shadow-2xl transition-all duration-500 hover:border-emerald-500 hover:shadow-emerald-500/20">
+                        <div class="absolute top-0 w-32 h-6 bg-gray-700 rounded-b-xl"></div>
+                        <i data-lucide="smartphone" class="w-16 h-16 text-emerald-500 mb-4 opacity-50 animate-bounce"></i>
+                        <p class="text-center font-mono text-emerald-400">CONNECTED</p>
+                        <p class="text-center text-xs text-gray-500 mt-2">Status: Online<br>Battery: 85%</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <footer class="bg-gray-900 text-white border-t border-gray-800 py-12">
+        <div class="container mx-auto px-6 text-center">
+            <div class="flex justify-center items-center gap-2 mb-4">
+                <i data-lucide="sprout" class="w-6 h-6 text-emerald-500"></i>
+                <span class="text-xl font-bold">Agrobot</span>
+            </div>
+            <p class="text-gray-500 text-sm">
+                © 2025 Agrobot Technologies. All rights reserved.
+            </p>
+        </div>
+    </footer>
+    <script>
+        lucide.createIcons();
+
+        // --- NAVBAR LOGIC ---
+        const navbar = document.getElementById('navbar');
+        const logoText = document.getElementById('logo-text');
+        const logoSuffix = document.getElementById('logo-suffix');
+        const logoIcon = document.getElementById('logo-icon');
+        const desktopMenu = document.getElementById('desktop-menu');
+        const menuIcon = document.getElementById('menu-icon');
+        const menuBtn = document.getElementById('menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+        const mobileLinks = document.querySelectorAll('.mobile-link');
+        let isMenuOpen = false;
+
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 50) {
+                navbar.classList.add('bg-white/90', 'backdrop-blur-md', 'shadow-md', 'py-4');
+                navbar.classList.remove('bg-transparent', 'py-6');
+                logoText.classList.remove('text-white'); logoText.classList.add('text-gray-900');
+                logoSuffix.classList.remove('text-emerald-300'); logoSuffix.classList.add('text-emerald-600');
+                logoIcon.classList.remove('text-white'); logoIcon.classList.add('text-emerald-600');
+                desktopMenu.classList.remove('text-white/90'); desktopMenu.classList.add('text-gray-600');
+                menuBtn.classList.remove('text-white'); menuBtn.classList.add('text-gray-800');
+            } else {
+                navbar.classList.add('bg-transparent', 'py-6');
+                navbar.classList.remove('bg-white/90', 'backdrop-blur-md', 'shadow-md', 'py-4');
+                logoText.classList.add('text-white'); logoText.classList.remove('text-gray-900');
+                logoSuffix.classList.add('text-emerald-300'); logoSuffix.classList.remove('text-emerald-600');
+                logoIcon.classList.add('text-white'); logoIcon.classList.remove('text-emerald-600');
+                desktopMenu.classList.add('text-white/90'); desktopMenu.classList.remove('text-gray-600');
+                menuBtn.classList.add('text-white'); menuBtn.classList.remove('text-gray-800');
+            }
+        });
+
+        menuBtn.addEventListener('click', () => {
+            isMenuOpen = !isMenuOpen;
+            if (isMenuOpen) {
+                mobileMenu.classList.remove('hidden');
+                menuIcon.setAttribute('data-lucide', 'x');
+            } else {
+                mobileMenu.classList.add('hidden');
+                menuIcon.setAttribute('data-lucide', 'menu');
+            }
+            lucide.createIcons();
+        });
+
+        mobileLinks.forEach(link => {
+            link.addEventListener('click', () => {
+                isMenuOpen = false;
+                mobileMenu.classList.add('hidden');
+                menuIcon.setAttribute('data-lucide', 'menu');
+                lucide.createIcons();
+            });
+        });
+
+        // --- SCROLL REVEAL ---
+        function reveal() {
+            var reveals = document.querySelectorAll(".reveal, .reveal-left, .reveal-right");
+            for (var i = 0; i < reveals.length; i++) {
+                var windowHeight = window.innerHeight;
+                var elementTop = reveals[i].getBoundingClientRect().top;
+                var elementVisible = 150; 
+                if (elementTop < windowHeight - elementVisible) {
+                    reveals[i].classList.add("active");
+                }
+            }
+        }
+        window.addEventListener("scroll", reveal);
+        window.addEventListener("load", reveal);
+    </script>
+</body>
+</html>
